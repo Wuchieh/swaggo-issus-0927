@@ -1,0 +1,43 @@
+definitions:
+  system.langResp:
+    properties:
+      lang:
+        type: string
+    type: object
+  utils.Response:
+    properties:
+      code:
+        type: integer
+      data: {}
+      message:
+        type: string
+    required:
+    - code
+    - data
+    - message
+    type: object
+info:
+  contact: {}
+  title: swagger V2
+  version: "2.0"
+paths:
+  /api/v2/system/lang:
+    get:
+      consumes:
+      - application/json
+      operationId: lang
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/system.langResp'
+              type: object
+      tags:
+      - system
+swagger: "2.0"
